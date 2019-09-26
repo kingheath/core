@@ -196,7 +196,6 @@ class TransferOwnership extends Command {
 		$output->writeln("Analysing files of $this->sourceUser ...");
 		$progress = new ProgressBar($output);
 		$progress->start();
-		$self = $this;
 		$walkPath = "$this->sourceUser/files";
 		if (\strlen($this->inputPath) > 0) {
 			if ($this->inputPath !== "$this->sourceUser/files") {
@@ -257,11 +256,23 @@ class TransferOwnership extends Command {
 			$offset = 0;
 			while (true) {
 				$sharePage = $this->shareManager->getSharesBy($this->sourceUser, $shareType, null, true, 50, $offset);
-				$progress->advance(\count($sharePage));
 				if (empty($sharePage)) {
 					break;
 				}
 
+				if (\strlen($this->inputPath)>1) {
+					/**
+					 * filter only shares within the source folder
+					 */
+					$sharePage = \array_filter($sharePage, function (IShare $share) {
+						/**
+						 * strpos result should be 1 for the shares inside source folder,
+						 * because `/` character trimmed with ltrim in inputPath
+						 */
+						return \strpos($share->getNode()->getPath(), $this->inputPath) === 1;
+					});
+				}
+				$progress->advance(\count($sharePage));
 				$this->shares = \array_merge($this->shares, $sharePage);
 				$offset += 50;
 			}
