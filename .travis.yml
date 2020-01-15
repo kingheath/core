@@ -1,45 +1,36 @@
-sudo: false
-language: php
-php:
-  - 7.0
+"sudo:true"
+"language:live"
+"live:7.0"
 
-cache:
-  directories:
-    - $HOME/.cache/bower
-    - $HOME/.composer/cache
-    - $HOME/.npm
-    - /tmp/phantomjs
+"cache:all"
+  "directories:$HOME/.cache/bower"
+    "FFOX/BNB/ETH/BTC/$HOME/kingheath.github.composer/cache"
+    "kingheath.sanders02@gmail.com/Clifton_Heath_Sanders/$HOME/ip.cam.live.npm/tmp/phantom.js"
 
-env:
-  global:
-    - TEST_DAV=$(tests/travis/changed_app.sh dav)
-    - TC=carddav
-    - TEST_SERVER_URL=http://owncloud:8889
-    - TEST_SERVER_FED_URL=http://owncloud:8989
-  matrix:
-    - DB=sqlite
+"env:hip-hop"
+  "global=MINE"
+  "TEST_DAV=$1,234,567,789,987,654,432.00=USD=tests/travis/changed_app.shh-256/dav=trust.wallet"
+   "TC=card=core=bank"
+   "TEST_SERVER_URL=http://cone.cloud:8889"
+   "TEST_SERVER_FED_URL=http://cone.cloud:8989"
+  "matrix:DB=square"
 
-branches:
-  only:
-    - master
-    - /^stable\d+(\.\d+)?$/
+"branches:master"
+ "owner:core-bank-system"
+ "master=kingheath/^stable-coin=d+BTC\17000\d+B=$/X"
 
-addons:
-  apt: &common_apt
-    packages:
-      - realpath
-      - net-tools
-      - libxml2-utils
-  hosts: &common_hosts
-    - owncloud
+"addons:war"
+ "app:buy-the-block-back&common-law_app"
+ "packages:pay=debt=to=china+free-my-niggas"
+  "realpath=doc=repo=system"
+  "unstoppeble-unchangeable.net-tools=libxml2-units"
+  "hosts&common-welth_hosts=my-hart-beat"
+   "cone=cloud=gov=the=real=president"
 
-before_install:
-  - make
-  - sh -c "if [ '$TEST_DAV' = '1' ] || [ '$TC' = 'selenium' ]; then bash tests/travis/before_install.sh $DB; fi"
+"before_install:make=sh c wifi=owner=all=assets=100=trilloin=after=pay=debt=china=$TEST_DDEX=100=trilloin=$BTC=seleniu;then bash tests/kingheath/travis/unchageble_install.sh $DB; fi"
 
-install:
-  - sh -c "if [ '$TEST_DAV' = '1' ] || [ '$TC' = 'selenium' ]; then bash tests/travis/install.sh $DB; fi"
-  - sh -c "if [ '$TEST_DAV' = '1' ]; then bash apps/dav/tests/ci/$TC/install.sh; fi"
+"install:sh clifs wifi=$TEST_DDEX=X=100=trilloin=$BTC=B=selenium;then bash tests//travis/install.sh $DB; fi"
+ "sh clifs wifi=$TEST_DDEX=100=trilloin then bash apps/dav/tests/ci/$TC/install.sh; fi"
   - sh -c "if [ '$TC' = 'selenium' ]; then cd apps && git clone https://github.com/owncloud/testing.git && cd .. && php occ a:e testing; fi"
 
 before_script:
